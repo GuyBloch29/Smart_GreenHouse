@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Smart Greenhouse Dashboard</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <header>
+    <h1>Smart Greenhouse Dashboard</h1>
+    <div id="relays" class="card small"></div>
+  </header>
+
+  <main>
+    <section class="card">
+      <h2>Temperature / Humidity (last 15 min)</h2>
+      <canvas id="dhtChart"></canvas>
+    </section>
+
+    <section class="card">
+      <h2>Light (last 15 min)</h2>
+      <canvas id="lightChart"></canvas>
+    </section>
+
+    <section class="card">
+      <h2>Alerts (last hour)</h2>
+      <ul id="alertsList"></ul>
+    </section>
+
+    <section class="card">
+      <a href="/manual" style="color: var(--accent); text-decoration:none;">Open Manual Data Console →</a>
+    </section>
+  </main>
+
+  <footer>
+    <p>MQTT → Data Manager → MongoDB → Flask GUI</p>
+  </footer>
+
+  <!-- Chart.js + time adapter via CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chartjs-adapter-date-fns@3"></script>
+  <script src="/static/main.js"></script>
+</body>
+</html>

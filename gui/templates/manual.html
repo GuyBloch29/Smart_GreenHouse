@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Manual Data Console</title>
+  <link rel="stylesheet" href="/static/style.css" />
+  <style>
+    .grid { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+    .field { display: flex; flex-direction: column; gap: 6px; }
+    input[type="number"], input[type="text"] {
+      padding: 10px 12px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.15);
+      background: rgba(255,255,255,0.04); color: #eef2ff;
+    }
+    button {
+      padding: 10px 14px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.18);
+      background: rgba(110,168,254,0.2); color: #eef2ff; cursor: pointer; font-weight: 600;
+    }
+    button:hover { filter: brightness(1.08); }
+    .row { display: flex; gap: 10px; align-items: end;}
+    .ok { color: var(--ok); }
+    .warn { color: var(--warn); }
+    .alarm { color: var(--alarm); }
+    .muted { color: var(--muted); }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Manual Data Console</h1>
+    <a href="/" style="color: var(--accent); text-decoration: none;">← Back to Dashboard</a>
+  </header>
+
+  <main>
+    <section class="card">
+      <h2>Send Sensor Readings</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>DHT (Temperature & Humidity)</h3>
+          <div class="field">
+            <label>Temperature (°C)</label>
+            <input id="temp" type="number" step="0.1" placeholder="e.g. 33.5" />
+          </div>
+          <div class="field">
+            <label>Humidity (%)</label>
+            <input id="hum" type="number" step="0.1" placeholder="e.g. 24" />
+          </div>
+          <div class="row">
+            <button onclick="sendDHT()">Send DHT</button>
+            <span id="dhtStatus" class="muted"></span>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Light (Lux)</h3>
+          <div class="field">
+            <label>Lux</label>
+            <input id="lux" type="number" step="1" placeholder="e.g. 400" />
+          </div>
+          <div class="row">
+            <button onclick="sendLight()">Send Light</button>
+            <span id="lightStatus" class="muted"></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Actuators</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>Emergency Button</h3>
+          <div class="row">
+            <button onclick="sendEmergency()">Trigger Emergency</button>
+            <span id="btnStatus" class="alarm"></span>
+          </div>
+        </div>
+        <div class="card">
+          <h3>Adjust Thresholds (Knob)</h3>
+          <div class="field">
+            <label>Target</label>
+            <select id="target">
+              <option value="temperature">Temperature (TEMP_MAX)</option>
+              <option value="humidity">Humidity (HUM_MIN)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Value</label>
+            <input id="tval" type="number" step="0.1" placeholder="e.g. 32" />
+          </div>
+          <div class="row">
+            <button onclick="sendKnob()">Set Threshold</button>
+            <span id="knobStatus" class="ok"></span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/static/manual.js"></script>
+</body>
+</html>
